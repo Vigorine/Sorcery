@@ -29,15 +29,15 @@ public class JoinListener implements Listener {
         }
 
         Player player = e.getPlayer();
+        player.sendMessage(playerConfigManager.getPlayers().toString());
 
-        if(!config.contains(player.getUniqueId().toString())) {
+        if(!playerConfigManager.getPlayers().contains(player.getUniqueId().toString())) {
             String message = this.plugin.getConfig().getString("join-effects.message");
             var component = Component.text(message.replace("{name}", player.getName())).color(NamedTextColor.GOLD).decorate(TextDecoration.BOLD);
-            e.getPlayer().sendMessage(component);
-            config.set(player.getUniqueId() + ".joined", true);
+            player.sendMessage(component);
             playerConfigManager.set(player.getUniqueId() + ".wand.core", "null");
             playerConfigManager.set(player.getUniqueId() + ".wand.wood", "null");
-            this.plugin.saveConfig();
+            playerConfigManager.set(player.getUniqueId() + ".wand.spells", "");
         }
     }
 
