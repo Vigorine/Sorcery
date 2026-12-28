@@ -26,7 +26,7 @@ public class WandCommand {
     public static LiteralCommandNode<CommandSourceStack> create() {
 
         return Commands.literal("wand")
-                .then(Commands.literal("get")
+                .then(Commands.literal("find")
                         .then(Commands.argument("target", ArgumentTypes.player())
                                 .executes(context -> {
 
