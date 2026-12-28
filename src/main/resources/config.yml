@@ -1,2 +1,5 @@
 woods: [Oak, Beech, Ash, Walnut, Maple, Cherry, Birch, Elm, Balsa, Pine, Spruce, Douglas fir, Larch, Cedar, Teak, Iroko, Mahogany, Sapele, Utile, Ebony, Rosewood, Bamboo]
 cores: [Kelpie Hair, Barghest Canine, Glatisant Tail]
+join-effects:
+  enabled: true
+  message: Welcome {name} to the server!

@@ -37,7 +37,6 @@ public class JoinListener implements Listener {
             config.set(player.getUniqueId() + ".joined", true);
             playerConfigManager.set(player.getUniqueId() + ".wand.core", "null");
             playerConfigManager.set(player.getUniqueId() + ".wand.wood", "null");
-            playerConfigManager.set(player.getUniqueId() + ".wand.length", "null");
             this.plugin.saveConfig();
         }
     }

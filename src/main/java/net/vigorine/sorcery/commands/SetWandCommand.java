@@ -23,38 +23,44 @@ public class SetWandCommand {
     private static String argument;
 
     public static LiteralCommandNode<CommandSourceStack> create() {
-        Plugin plugin = Main.getInstance();
-        FileConfiguration config = plugin.getConfig();
-        ArrayList<String> woods = new ArrayList<>(config.getStringList("woods"));
-        ArrayList<String> cores = new ArrayList<>(config.getStringList("cores"));
-        LiteralArgumentBuilder<CommandSourceStack> cmd = Commands.literal("wand").then(Commands.literal("set").then(Commands.argument("target", StringArgumentType.word()).then(Commands.argument("wood/core", StringArgumentType.word()))));
 
-        return cmd.executes(context -> {
-            argument = null;
+        return Commands.literal("wand")
+                .then(Commands.literal("set")
+                        .then(Commands.argument("target", StringArgumentType.word())
+                                .then(Commands.argument("wood/core", StringArgumentType.word())
+                                        .executes(context -> {
+                                            Plugin plugin = Main.getInstance();
+                                            FileConfiguration config = plugin.getConfig();
+                                            ArrayList<String> woods = new ArrayList<>(config.getStringList("woods"));
+                                            ArrayList<String> cores = new ArrayList<>(config.getStringList("cores"));
 
-            String arg = context.getArgument("wood/core", String.class);
-            String target = context.getArgument("target", String.class);
-            for (int i = 0; i < woods.toArray().length; i++) {
-                String wood = woods.get(i);
-                if(Objects.equals(arg, wood.toLowerCase())) {
-                    argument = wood;
-                }
-            }
+                                            argument = "null";
 
-            if(Objects.equals(argument, "null")) {
-                for (int i = 0; i < cores.toArray().length; i++) {
-                    String core = cores.get(i).replaceAll("\\s","").toLowerCase();
-                    if(Objects.equals(arg, core)) {
-                        argument = core;
-                    }
-                }
-                if(Objects.equals(argument, "null")) return 0;
-                return setWandCore(context.getSource(), argument, target);
-            }
+                                            String arg = context.getArgument("wood/core", String.class);
+                                            String target = context.getArgument("target", String.class);
+                                            context.getSource().getSender().sendMessage(arg);
+                                            context.getSource().getSender().sendMessage(target);
+                                            for (int i = 0; i < woods.toArray().length; i++) {
+                                                String wood = woods.get(i);
+                                                if(Objects.equals(arg, wood.toLowerCase())) {
+                                                    argument = wood;
+                                                }
+                                            }
 
-            return setWandWood(context.getSource(), argument, target);
+                                            if(Objects.equals(argument, "null")) {
+                                                for (int i = 0; i < cores.toArray().length; i++) {
+                                                    String core = cores.get(i).replaceAll("\\s","").toLowerCase();
+                                                    if(Objects.equals(arg, core)) {
+                                                        argument = cores.get(i);
+                                                    }
+                                                }
+                                                if(Objects.equals(argument, "null")) return 0;
+                                                return setWandCore(context.getSource(), argument, target);
+                                            }
 
-        }).build();
+                                            return setWandWood(context.getSource(), argument, target);
+                                        }))))
+                .build();
 
     }
 
