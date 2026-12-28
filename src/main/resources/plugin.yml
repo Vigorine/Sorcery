@@ -1,0 +1,9 @@
+name: Sorcery
+description: $description
+version: '${version}'
+
+main: net.vigorine.sorcery.Main
+api-version: '26.4.1'
+load: POSTWORLD
+
+authors: [ Vigorine ]
