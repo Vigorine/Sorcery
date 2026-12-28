@@ -1,5 +1,7 @@
 package net.vigorine.sorcery;
 
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import net.vigorine.sorcery.commands.SetWandCommand;
 import net.vigorine.sorcery.listeners.JoinListener;
 import net.vigorine.sorcery.managers.PlayerConfigManager;
 import org.bukkit.plugin.Plugin;
@@ -22,6 +24,10 @@ public final class Main extends JavaPlugin {
         PlayerConfigManager.getPlayerManager().load();
 
         getServer().getPluginManager().registerEvents(new JoinListener(this), this);
+
+        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+            event.registrar().register(SetWandCommand.create());
+        });
 
         getLogger().log(Level.INFO, "Sorcery Plugin has loaded!");
 
