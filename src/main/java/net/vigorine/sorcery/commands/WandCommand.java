@@ -2,7 +2,6 @@ package net.vigorine.sorcery.commands;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
-import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
@@ -20,13 +19,58 @@ import org.bukkit.plugin.Plugin;
 import java.util.ArrayList;
 import java.util.Objects;
 
-public class SetWandCommand {
+public class WandCommand {
 
     private static String argument;
 
     public static LiteralCommandNode<CommandSourceStack> create() {
 
         return Commands.literal("wand")
+                .then(Commands.literal("get")
+                        .then(Commands.argument("target", ArgumentTypes.player())
+                                .executes(context -> {
+
+                                    PlayerSelectorArgumentResolver resolver = context.getArgument("target", PlayerSelectorArgumentResolver.class);
+                                    Player target = resolver.resolve(context.getSource()).getFirst();
+                                    CommandSourceStack source = context.getSource();
+
+                                    if(!(source.getExecutor() instanceof Player p)) {
+                                        source.getSender().sendMessage(Component.text(
+                                                "Only a player can use this command.",
+                                                NamedTextColor.RED
+                                        ));
+                                        return 0;
+                                    }
+
+                                    if(!Bukkit.getOnlinePlayers().contains(target)) {
+                                        source.getSender().sendMessage(Component.text(
+                                                "Enter a valid player name.",
+                                                NamedTextColor.RED
+                                        ));
+                                        return 0;
+                                    }
+
+                                    PlayerConfigManager playerConfigManager = PlayerConfigManager.getPlayerManager();
+
+                                    String wood = playerConfigManager.get(target.getUniqueId() + ".wand.wood").toString();
+                                    String core = playerConfigManager.get(target.getUniqueId() + ".wand.core").toString();
+
+                                    if(Objects.equals(wood, "null") || Objects.equals(core, "null")) {
+                                        source.getSender().sendMessage(Component.text(
+                                                "Player does not have a wand.",
+                                                NamedTextColor.RED
+                                        ));
+                                        return 0;
+                                    }
+
+                                    source.getSender().sendMessage(Component.text(
+                                            target.getName() + "'s wand is: " + wood + " wood with " + core + " core.",
+                                            NamedTextColor.GOLD
+                                    ));
+
+                                    return Command.SINGLE_SUCCESS;
+
+                                })))
                 .then(Commands.literal("set")
                         .then(Commands.argument("target", ArgumentTypes.player())
                                 .then(Commands.argument("wood/core", StringArgumentType.word())
@@ -119,5 +163,4 @@ public class SetWandCommand {
 
         return Command.SINGLE_SUCCESS;
     }
-
 }
