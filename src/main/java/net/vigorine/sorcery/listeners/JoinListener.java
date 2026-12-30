@@ -29,7 +29,6 @@ public class JoinListener implements Listener {
         }
 
         Player player = e.getPlayer();
-        player.sendMessage(playerConfigManager.getPlayers().toString());
 
         if(!playerConfigManager.getPlayers().contains(player.getUniqueId().toString())) {
             String message = this.plugin.getConfig().getString("join-effects.message");

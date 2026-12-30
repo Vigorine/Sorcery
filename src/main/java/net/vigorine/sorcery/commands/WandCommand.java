@@ -9,19 +9,25 @@ import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
 import io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSelectorArgumentResolver;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.vigorine.sorcery.Main;
 import net.vigorine.sorcery.managers.PlayerConfigManager;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.Plugin;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class WandCommand {
 
     private static String argument;
+    private static final PlayerConfigManager playerConfigManager = PlayerConfigManager.getPlayerManager();
 
     public static LiteralCommandNode<CommandSourceStack> create() {
 
@@ -35,18 +41,7 @@ public class WandCommand {
                                     CommandSourceStack source = context.getSource();
 
                                     if(!(source.getExecutor() instanceof Player p)) {
-                                        source.getSender().sendMessage(Component.text(
-                                                "Only a player can use this command.",
-                                                NamedTextColor.RED
-                                        ));
-                                        return 0;
-                                    }
-
-                                    if(!Bukkit.getOnlinePlayers().contains(target)) {
-                                        source.getSender().sendMessage(Component.text(
-                                                "Enter a valid player name.",
-                                                NamedTextColor.RED
-                                        ));
+                                        error(source);
                                         return 0;
                                     }
 
@@ -106,28 +101,53 @@ public class WandCommand {
 
                                             return setWandWood(context.getSource(), argument, target);
                                         }))))
+                .then(Commands.literal("get")
+                        .then(Commands.argument("target", ArgumentTypes.player())
+                                .executes(context -> {
+                                    PlayerSelectorArgumentResolver resolver = context.getArgument("target", PlayerSelectorArgumentResolver.class);
+                                    Player target = resolver.resolve(context.getSource()).getFirst();
+                                    CommandSourceStack source = context.getSource();
+
+                                    if(!(source.getExecutor() instanceof Player p)) {
+                                        error(source);
+                                        return 0;
+                                    }
+
+                                    String wood = playerConfigManager.get(target.getUniqueId() + ".wand.wood").toString();
+                                    String core = playerConfigManager.get(target.getUniqueId() + ".wand.core").toString();
+
+                                    ItemStack wand = new ItemStack(Material.STICK);
+                                    ItemMeta wandMeta = wand.getItemMeta();
+                                    wandMeta.customName(Component.text("Wand").color(NamedTextColor.GOLD).decoration(TextDecoration.ITALIC, false));
+                                    wandMeta.lore(List.of(
+                                            Component.text(wood).color(NamedTextColor.DARK_PURPLE).decoration(TextDecoration.ITALIC, false),
+                                            Component.text(core).color(NamedTextColor.DARK_PURPLE).decoration(TextDecoration.ITALIC, false),
+                                            Component.text(target.getName()).color(NamedTextColor.DARK_PURPLE).decoration(TextDecoration.ITALIC, false)
+                                    ));
+                                    wand.setItemMeta(wandMeta);
+
+                                    p.getInventory().addItem(wand);
+                                    p.sendMessage(Component.text("Received " + target.getName() + "'s wand!", NamedTextColor.GOLD));
+
+                                    return Command.SINGLE_SUCCESS;
+                                })))
                 .build();
 
     }
 
+    private static void error(CommandSourceStack source) {
+        source.getSender().sendMessage(Component.text(
+                "Only a player can use this command.",
+                NamedTextColor.RED
+        ));
+    }
+
     private static int setWandWood(CommandSourceStack source, String wood, Player target) {
         if(!(source.getExecutor() instanceof Player p)) {
-            source.getSender().sendMessage(Component.text(
-                    "Only a player can use this command.",
-                    NamedTextColor.RED
-            ));
+            error(source);
             return 0;
         }
 
-        if(!Bukkit.getOnlinePlayers().contains(target)) {
-            source.getSender().sendMessage(Component.text(
-                    "Enter a valid player name.",
-                    NamedTextColor.RED
-            ));
-            return 0;
-        }
-
-        PlayerConfigManager playerConfigManager = PlayerConfigManager.getPlayerManager();
         playerConfigManager.set(target.getUniqueId() + ".wand.wood", wood);
         source.getSender().sendMessage(Component.text(
                 "Successfully changed " + target.getName() + "'s wand wood to: " + wood,
@@ -139,22 +159,10 @@ public class WandCommand {
 
     private static int setWandCore(CommandSourceStack source, String core, Player target) {
         if(!(source.getExecutor() instanceof Player p)) {
-            source.getSender().sendMessage(Component.text(
-                    "Only a player can use this command.",
-                    NamedTextColor.RED
-            ));
+            error(source);
             return 0;
         }
 
-        if(!Bukkit.getOnlinePlayers().contains(target)) {
-            source.getSender().sendMessage(Component.text(
-                    "Enter a valid player name.",
-                    NamedTextColor.RED
-            ));
-            return 0;
-        }
-
-        PlayerConfigManager playerConfigManager = PlayerConfigManager.getPlayerManager();
         playerConfigManager.set(target.getUniqueId() + ".wand.core", core);
         source.getSender().sendMessage(Component.text(
                 "Successfully changed " + target.getName() + "'s wand core to: " + core,

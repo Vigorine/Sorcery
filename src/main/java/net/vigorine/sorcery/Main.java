@@ -4,6 +4,7 @@ import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.vigorine.sorcery.commands.TestCommand;
 import net.vigorine.sorcery.commands.WandCommand;
 import net.vigorine.sorcery.listeners.JoinListener;
+import net.vigorine.sorcery.listeners.KeybindWhilstHoldingWandListener;
 import net.vigorine.sorcery.managers.PlayerConfigManager;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -25,6 +26,7 @@ public final class Main extends JavaPlugin {
         PlayerConfigManager.getPlayerManager().load();
 
         getServer().getPluginManager().registerEvents(new JoinListener(this), this);
+        getServer().getPluginManager().registerEvents(new KeybindWhilstHoldingWandListener(this), this);
 
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             event.registrar().register(TestCommand.create());
