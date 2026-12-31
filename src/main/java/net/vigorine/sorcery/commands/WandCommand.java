@@ -27,7 +27,7 @@ import java.util.Objects;
 public class WandCommand {
 
     private static String argument;
-    private static final PlayerConfigManager playerConfigManager = PlayerConfigManager.getPlayerManager();
+    private static final PlayerConfigManager playerConfigManager = PlayerConfigManager.getInstance();
 
     public static LiteralCommandNode<CommandSourceStack> create() {
 
@@ -45,7 +45,7 @@ public class WandCommand {
                                         return 0;
                                     }
 
-                                    PlayerConfigManager playerConfigManager = PlayerConfigManager.getPlayerManager();
+                                    PlayerConfigManager playerConfigManager = PlayerConfigManager.getInstance();
 
                                     String wood = playerConfigManager.get(target.getUniqueId() + ".wand.wood").toString();
                                     String core = playerConfigManager.get(target.getUniqueId() + ".wand.core").toString();

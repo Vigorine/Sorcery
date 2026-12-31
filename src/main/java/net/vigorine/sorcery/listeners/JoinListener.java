@@ -22,7 +22,7 @@ public class JoinListener implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent e) {
         FileConfiguration config = this.plugin.getConfig();
-        PlayerConfigManager playerConfigManager = PlayerConfigManager.getPlayerManager();
+        PlayerConfigManager playerConfigManager = PlayerConfigManager.getInstance();
 
         if (!config.getBoolean("join-effects.enabled", true)) {
             return;

@@ -7,6 +7,7 @@ import net.vigorine.sorcery.commands.WandCommand;
 import net.vigorine.sorcery.listeners.JoinListener;
 import net.vigorine.sorcery.listeners.WhilstHoldingWandListener;
 import net.vigorine.sorcery.managers.PlayerConfigManager;
+import net.vigorine.sorcery.managers.SpellConfigManager;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -25,7 +26,8 @@ public final class Main extends JavaPlugin {
 
         saveDefaultConfig();
         getConfig();
-        PlayerConfigManager.getPlayerManager().load();
+        PlayerConfigManager.getInstance().load();
+        SpellConfigManager.getInstance().load();
 
         getServer().getPluginManager().registerEvents(new JoinListener(this), this);
         getServer().getPluginManager().registerEvents(new WhilstHoldingWandListener(), this);
@@ -44,7 +46,8 @@ public final class Main extends JavaPlugin {
         // Plugin shutdown logic
 
         saveConfig();
-        PlayerConfigManager.getPlayerManager().save();
+        PlayerConfigManager.getInstance().save();
+        SpellConfigManager.getInstance().save();
 
         getLogger().log(Level.INFO, "Sorcery Plugin has unloaded!");
 

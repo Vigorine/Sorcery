@@ -1,0 +1,294 @@
+spells:
+  - LUKANETH
+  - DUBIR
+  - APERETH
+  - CLAUSOC
+  - TAMHIR
+  - TARRANETH
+  - CODOC
+  - AMDDIFETH
+  - DIONIR
+  - RHWYMOC
+  - SGAILIR
+  - RHWYSTETH
+  - TAROC
+  - BWRWOC
+  - CRADHIR
+  - SGOLTOC
+  - MELLOC
+  - TEINETH
+  - RHEWIR
+  - TYWYLLOC
+  - IACHIR
+  - SLANETH
+  - ADFERETH
+  - GLANIR
+  - MARVOC
+  - MALLACHDETH
+  - DIOCHOC
+  - CYSGODIR
+LUKANETH:
+  cooldown: 0
+  combination:
+    - Q
+  description: Produces a bright light from the tip of the wand.
+  name: LUKANETH
+  type: ''
+DUBIR:
+  cooldown: 0
+  combination:
+    - Q
+    - F
+  description: Extinguishes nearby light.
+  name: DUBIR
+  type: ''
+APERETH:
+  cooldown: 0
+  combination:
+    - F
+  description: Unlocks doors and sealed entrances.
+  name: APERETH
+  type: ''
+CLAUSOC:
+  cooldown: 0
+  combination:
+    - F
+    - Q
+  description: Magically locks doors and entrances.
+  name: CLAUSOC
+  type: ''
+TAMHIR:
+  cooldown: 0
+  combination:
+    - F
+    - Q
+    - F
+  description: Silences a person or creature.
+  name: TAMHIR
+  type: ''
+TARRANETH:
+  cooldown: 0
+  combination:
+    - Q
+    - F
+    - F
+  description: Summons an object towards the caster.
+  name: TARRANETH
+  type: ''
+CODOC:
+  cooldown: 0
+  combination:
+    - Q
+    - Q
+    - F
+  description: Causes an object to rise into the air.
+  name: CODOC
+  type: ''
+AMDDIFETH:
+  cooldown: 0
+  combination:
+    - SF
+  description: Creates a protective magical shield.
+  name: AMDDIFETH
+  type: ''
+DIONIR:
+  cooldown: 0
+  combination:
+    - SF
+    - F
+    - F
+  description: Deflects against incoming magic.
+  name: DIONIR
+  type: ''
+RHWYMOC:
+  cooldown: 0
+  combination:
+    - F
+    - Q
+    - SF
+  description: Binds an opponent with magical restraints.
+  name: RHWYMOC
+  type: ''
+SGAILIR:
+  cooldown: 0
+  combination:
+    - Q
+    - SF
+    - Q
+    - F
+  description: Conceals the caster within a veil of shadows.
+  name: SGAILIR
+  type: ''
+RHWYSTETH:
+  cooldown: 0
+  combination:
+    - F
+    - SF
+    - F
+  description: Prevents an opponent from moving.
+  name: RHWYSTETH
+  type: ''
+TAROC:
+  cooldown: 0
+  combination:
+    - Q
+    - Q
+  description: Sends a powerful magical impact towards an opponent.
+  name: TAROC
+  type: ''
+BWRWOC:
+  cooldown: 0
+  combination:
+    - F
+    - Q
+    - Q
+  description: Launches an object or projectile at a target.
+  name: BWRWOC
+  type: ''
+CRADHIR:
+  cooldown: 0
+  combination:
+    - SF
+    - F
+    - SF
+    - Q
+    - SF
+  description: Inflicts intense magical pain.
+  name: CRADHIR
+  type: ''
+SGOLTOC:
+  cooldown: 0
+  combination:
+    - F
+    - SF
+    - Q
+    - F
+  description: Creates a powerful cutting force.
+  name: SGOLTOC
+  type: ''
+MELLOC:
+  cooldown: 0
+  combination:
+    - Q
+    - SF
+    - F
+    - SF
+    - Q
+  description: Fires a bolt of lightning from the wand.
+  name: MELLOC
+  type: ''
+TEINETH:
+  cooldown: 0
+  combination:
+    - F
+    - F
+    - Q
+    - SF
+  description: Produces a burst of magical flames.
+  name: TEINETH
+  type: ''
+RHEWIR:
+  cooldown: 0
+  combination:
+    - Q
+    - F
+    - SF
+    - F
+  description: Sends a freezing blast towards an opponent.
+  name: RHEWIR
+  type: ''
+IACHIR:
+  cooldown: 0
+  combination:
+    - F
+    - F
+    - Q
+  description: Heals physical injuries.
+  name: IACHIR
+  type: ''
+SLANETH:
+  cooldown: 0
+  combination:
+    - Q
+    - SF
+    - Q
+    - SF
+    - F
+  description: Restores someone from an injured state.
+  name: SLANETH
+  type: ''
+ADFERETH:
+  cooldown: 0
+  combination:
+    - Q
+    - F
+    - Q
+  description: Restores an object's original condition.
+  name: ADFERETH
+  type: ''
+GLANIR:
+  cooldown: 0
+  combination:
+    - SF
+    - Q
+    - F
+    - SF
+    - Q
+  description: Removes magical impurities or harmful enchantments.
+  name: GLANIR
+  type: ''
+MARVOC:
+  cooldown: 0
+  combination:
+    - SF
+    - SF
+    - F
+    - SF
+    - Q
+    - SF
+  description: Causes instant death.
+  name: MARVOC
+  type: ''
+MALLACHDETH:
+  cooldown: 0
+  combination:
+    - SF
+    - F
+    - SF
+    - SF
+    - Q
+  description: Places a powerful curse upon a target.
+  name: MALLACHDETH
+  type: ''
+DIOCHOC:
+  cooldown: 0
+  combination:
+    - SF
+    - Q
+    - SF
+    - F
+    - Q
+    - SF
+  description: Removes or alters someone's memories.
+  name: DIOCHOC
+  type: ''
+CYSGODIR:
+  cooldown: 0
+  combination:
+    - F
+    - SF
+    - Q
+    - SF
+    - F
+  description: Traps a target within an unnatural sleep.
+  name: CYSGODIR
+  type: ''
+TYWYLLOC:
+  cooldown: 0
+  combination:
+    - Q
+    - SF
+    - F
+  description: Engulfs a target's eyesight with darkness.
+  name: TYWYLLOC
+  type: ''

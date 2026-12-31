@@ -59,7 +59,7 @@ public class PlayerConfigManager {
         return new ArrayList<>(config.getKeys(true));
     }
 
-    public static PlayerConfigManager getPlayerManager() {
+    public static PlayerConfigManager getInstance() {
         return instance;
     }
 
